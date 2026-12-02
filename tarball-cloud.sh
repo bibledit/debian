@@ -94,17 +94,18 @@ echo There would be licensing issues to be fixed too.
 rm -rf unittests/tests
 
 
-echo Link with the system-provided MbedTLS library.
-echo It is important to use the system-provided mbedtls library because it is a security library.
-echo This way, Debian updates to mbedtls become available to Bibledit too.
-echo Were the library embedded, this would not be the case.
-echo Remove all mbedtls code entirely
-echo There had been a case that building used the embedded *.h files, leading to segmentation faults.
-echo For cleanness, remove the whole mbedtls directory, so all traces of it are gone completely.
-rm -rf mbedtls*
-rm -rf psa*
-sed -i.bak '/mbedtls\//d' CMakeLists.txt
-rm CMakeLists.txt.bak
+# Disable the following, see https://github.com/bibledit/cloud/issues/1138
+#echo Link with the system-provided MbedTLS library.
+#echo It is important to use the system-provided mbedtls library because it is a security library.
+#echo This way, Debian updates to mbedtls become available to Bibledit too.
+#echo Were the library embedded, this would not be the case.
+#echo Remove all mbedtls code entirely
+#echo There had been a case that building used the embedded *.h files, leading to segmentation faults.
+#echo For cleanness, remove the whole mbedtls directory, so all traces of it are gone completely.
+#rm -rf mbedtls*
+#rm -rf psa*
+#sed -i.bak '/mbedtls\//d' CMakeLists.txt
+#rm CMakeLists.txt.bak
 
 
 echo Disable mach.h definitions.
@@ -120,7 +121,7 @@ sed -i.bak 's/"server"/"bibledit-cloud"/g' CMakeLists.txt
 rm CMakeLists.txt.bak
 
 
-echo Change shared data from bibledit to bibledit-cloud.
+echo Change shared data directory from bibledit to bibledit-cloud.
 sed -i.bak 's/share\/bibledit/share\/bibledit-cloud/g' CMakeLists.txt
 rm CMakeLists.txt.bak
 
